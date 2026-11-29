@@ -16,7 +16,6 @@ node_modules/
 out/
 dist/
 *.tsbuildinfo
-next-env.d.ts
 
 playwright-report/
 test-results/
@@ -25,6 +24,8 @@ blob-report/
 evals/reports/*
 !evals/reports/.gitkeep
 !evals/reports/latest.json
+!evals/reports/heldout.json
+!evals/reports/adversarial.json
 
 .DS_Store
 .tools/

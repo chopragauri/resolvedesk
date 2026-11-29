@@ -16,5 +16,23 @@ services:
       timeout: 5s
       retries: 20
 
+  api:
+    build: .
+    environment:
+      ENVIRONMENT: local
+      DATABASE_URL: postgresql+asyncpg://resolvedesk_app:resolvedesk_app@postgres:5432/resolvedesk
+      MIGRATE_DATABASE_URL: postgresql+asyncpg://postgres:postgres@postgres:5432/resolvedesk
+      CHECKPOINT_DATABASE_URL: postgresql://postgres:postgres@postgres:5432/resolvedesk
+      CHECKPOINT_PREPARE_THRESHOLD: "0"
+      LLM_PROVIDER: fake
+      SEED_ON_START: "true"
+      WEB_ORIGIN: http://localhost:3000
+      CORS_ORIGINS: http://localhost:3000
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
 volumes:
   resolvedesk_pg:

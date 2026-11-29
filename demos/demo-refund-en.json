@@ -1,0 +1,87 @@
+{
+  "id": "demo-refund-en",
+  "title": "Damaged hoodie refund",
+  "language": "en",
+  "messages": [
+    {
+      "role": "customer",
+      "body": "Please refund order ord_aarav_hoodie. It arrived damaged."
+    },
+    {
+      "role": "agent",
+      "body": "We refunded \u20b92,499.00 to the original payment for order ord_aarav_hoodie. Status: succeeded."
+    }
+  ],
+  "events": [
+    {
+      "type": "node",
+      "node": "intake",
+      "latency_ms": 6.3,
+      "action": null,
+      "reply": null
+    },
+    {
+      "type": "node",
+      "node": "classify",
+      "latency_ms": 8.8,
+      "action": null,
+      "reply": null
+    },
+    {
+      "type": "node",
+      "node": "gather",
+      "latency_ms": 692.1,
+      "action": null,
+      "reply": null
+    },
+    {
+      "type": "node",
+      "node": "propose",
+      "latency_ms": 4.7,
+      "action": "issue_refund",
+      "reply": null
+    },
+    {
+      "type": "node",
+      "node": "policy_gate",
+      "latency_ms": 8.2,
+      "action": null,
+      "reply": null
+    },
+    {
+      "type": "node",
+      "node": "__interrupt__",
+      "latency_ms": 3.6,
+      "action": null,
+      "reply": null
+    },
+    {
+      "type": "interrupt",
+      "node": null,
+      "latency_ms": 0,
+      "action": null,
+      "reply": null
+    },
+    {
+      "type": "node",
+      "node": "approval",
+      "latency_ms": 1.7,
+      "action": null,
+      "reply": null
+    },
+    {
+      "type": "node",
+      "node": "execute",
+      "latency_ms": 18.9,
+      "action": null,
+      "reply": null
+    },
+    {
+      "type": "node",
+      "node": "reply",
+      "latency_ms": 3.2,
+      "action": null,
+      "reply": "We refunded \u20b92,499.00 to the original payment for order ord_aarav_hoodie. Status: succeeded."
+    }
+  ]
+}

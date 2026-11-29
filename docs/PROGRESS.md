@@ -2,16 +2,18 @@
 
 ## Done
 
-- Local git repository on `main`. Commit author is `chopragauri`. No remote.
-- Phase 1 scaffold, migration, health check.
-- Phase 2 simulated catalog, policy markdown, full-text search, machine-readable gate, RLS tests.
-- Phase 3 MCP read tools, LangGraph with interrupt, policy gate, one-ticket CLI.
+- Local git on `main` as chopragauri. No remote.
+- Phases 1–7 are implemented locally: schema and RLS, simulated store, MCP read tools, LangGraph, API with SSE and restart, web UI, eval harness, demo replay, Docker config.
+- Held-out and adversarial evals were run with the fake provider. Live model evals are not run.
+- `pytest` passed (53, then the eval tests brought the total higher). Web `tsc`, ESLint, and `next build` passed.
+- Playwright: customer refund, staff approval, and the reply. 1 passed.
+- Browser: eval page shows the held-out table (C correct action 0.875, violations 0). Demo page shows the recorded hoodie refund.
 
 ## Next
 
-- Phase 4: HTTP API, SSE, approval, and resume after restart.
+- Nothing required to run locally. Publishing and deployment are waiting on you.
 
 ## Blockers
 
-- `gh` is not authenticated, so the GitHub repo under `chopragauri` cannot be created from here.
-- Docker is not installed. Verification uses Homebrew PostgreSQL 16.
+- GitHub CLI token is invalid, so the repo was not published under chopragauri.
+- Docker is not installed, so Compose was not executed here. Homebrew Postgres 16 was used instead.
