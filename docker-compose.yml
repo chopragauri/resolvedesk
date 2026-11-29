@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: resolvedesk
+    ports:
+      - "5432:5432"
+    volumes:
+      - resolvedesk_pg:/var/lib/postgresql/data
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/010-app-role.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d resolvedesk"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  resolvedesk_pg:
