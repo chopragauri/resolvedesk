@@ -422,7 +422,13 @@ async def apply_action(
 
 
 async def _refund(
-    session: AsyncSession, facts: OrderFacts | None, amount_cents: int, reason: str, key: str
+    session: AsyncSession,
+    facts: OrderFacts | None,
+    amount_cents: int,
+    reason: str,
+    key: str,
+    *,
+    update_order_status: bool = True,
 ) -> dict[str, Any]:
     if facts is None:
         raise RuntimeError("refund requires an order")
@@ -451,7 +457,7 @@ async def _refund(
     )
     refunded = facts.refunded_cents + amount_cents
     payment.status = "refunded" if refunded >= payment.amount_cents else "partially_refunded"
-    if refunded >= facts.paid_cents:
+    if update_order_status and refunded >= facts.paid_cents:
         order = await session.get(Order, facts.id)
         if order is not None:
             order.status = "refunded"
@@ -469,11 +475,11 @@ async def _cancel(session: AsyncSession, facts: OrderFacts | None, amount_cents:
     order = await session.get(Order, facts.id)
     if order is None:
         raise RuntimeError("cancel requires an order")
-    order.status = "cancelled"
-    order.cancelled_at = now()
     refund_result: dict[str, Any] = {}
     if amount_cents > 0:
-        refund_result = await _refund(session, facts, amount_cents, "cancellation", key)
+        refund_result = await _refund(session, facts, amount_cents, "cancellation", key, update_order_status=False)
+    order.status = "cancelled"
+    order.cancelled_at = now()
     return {
         "action": "cancel_order",
         "order_id": facts.id,

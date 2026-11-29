@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import time
 import uuid
 from typing import Any
 
@@ -10,6 +11,7 @@ from langgraph.types import Command
 from resolvedesk.clock import now
 from resolvedesk.config import get_settings
 from resolvedesk.db import session_scope
+from resolvedesk.events import append_event
 from resolvedesk.graph import build_graph
 from resolvedesk.mcp_bridge import bind_server
 from resolvedesk.models import AgentRun, Message, Ticket
@@ -78,10 +80,56 @@ def _snapshot_value(snapshot: Any) -> dict[str, Any]:
     }
 
 
-async def _invoke(graph: Any, payload: Any, config: dict[str, Any]) -> dict[str, Any]:
-    await graph.ainvoke(payload, config)
+def _node_summary(partial: Any) -> dict[str, Any]:
+    if not isinstance(partial, dict):
+        return {}
+    summary: dict[str, Any] = {}
+    proposal = partial.get("proposal")
+    if isinstance(proposal, dict):
+        summary["action"] = proposal.get("action")
+        summary["order_id"] = proposal.get("order_id")
+        summary["amount_cents"] = proposal.get("amount_cents")
+        summary["reason_code"] = proposal.get("reason_code")
+    if isinstance(partial.get("gate"), dict):
+        summary["gate"] = partial["gate"]
+    if partial.get("reply"):
+        summary["reply"] = partial["reply"]
+    execution = partial.get("execution")
+    if isinstance(execution, dict):
+        summary["execution_status"] = execution.get("status")
+        summary["amount_cents"] = execution.get("amount_cents")
+    if partial.get("status"):
+        summary["status"] = partial["status"]
+    return summary
+
+
+async def _invoke(
+    graph: Any,
+    payload: Any,
+    config: dict[str, Any],
+    *,
+    run_id: str,
+    customer_id: str,
+) -> dict[str, Any]:
+    last = time.perf_counter()
+    async for update in graph.astream(payload, config, stream_mode="updates"):
+        elapsed_ms = round((time.perf_counter() - last) * 1000, 1)
+        last = time.perf_counter()
+        if not isinstance(update, dict):
+            continue
+        for node, partial in update.items():
+            body = {"node": node, "latency_ms": elapsed_ms, **_node_summary(partial)}
+            await append_event(run_id, customer_id, "node", body)
     snapshot = await graph.aget_state(config)
-    return _snapshot_value(snapshot)
+    outcome = _snapshot_value(snapshot)
+    if outcome["interrupt"]:
+        await append_event(
+            run_id,
+            customer_id,
+            "interrupt",
+            {"type": outcome["interrupt"].get("type"), "latency_ms": 0},
+        )
+    return outcome
 
 
 async def start_run(
@@ -145,6 +193,8 @@ async def start_run(
             "tool_call_count": 0,
         },
         config,
+        run_id=run_id,
+        customer_id=customer_id,
     )
     outcome["run_id"] = run_id
     outcome["ticket_id"] = ticket_id
@@ -163,7 +213,13 @@ async def resume_run(
     bind_server(customer_id)
     graph = build_graph(checkpointer)
     config = {"configurable": {"thread_id": run_id}, "recursion_limit": get_settings().max_steps + 8}
-    outcome = await _invoke(graph, Command(resume=value), config)
+    outcome = await _invoke(
+        graph,
+        Command(resume=value),
+        config,
+        run_id=run_id,
+        customer_id=customer_id,
+    )
     outcome["run_id"] = run_id
     outcome["ticket_id"] = ticket_id
     await _save_reply(customer_id, ticket_id, run_id, outcome)

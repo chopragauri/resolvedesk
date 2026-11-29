@@ -20,7 +20,7 @@ class Settings(BaseSettings):
     sim_now: datetime = datetime(2026, 6, 15, 12, 0, tzinfo=UTC)
 
     dev_auth_enabled: bool = True
-    dev_jwt_secret: str = "dev-only-change-me"
+    dev_jwt_secret: str = "dev-only-change-me-not-for-production"
     supabase_url: str = ""
     supabase_jwt_secret: str = ""
     supabase_jwks_url: str = ""

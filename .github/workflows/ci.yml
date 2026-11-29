@@ -29,7 +29,7 @@ jobs:
       SEED_ON_START: "false"
       LLM_PROVIDER: fake
       DEV_AUTH_ENABLED: "true"
-      DEV_JWT_SECRET: ci-dev-secret
+      DEV_JWT_SECRET: ci-dev-secret-not-for-production-use
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5

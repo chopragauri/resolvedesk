@@ -236,14 +236,11 @@ def _statements(script: str) -> list[str]:
 def upgrade() -> None:
     with op.get_context().autocommit_block():
         bind = op.get_bind()
-        exists = bind.execute(
-            sa.text("SELECT 1 FROM pg_roles WHERE rolname = 'resolvedesk_app'")
-        ).scalar()
+        exists = bind.execute(sa.text("SELECT 1 FROM pg_roles WHERE rolname = 'resolvedesk_app'")).scalar()
         if not exists:
             bind.execute(
                 sa.text(
-                    "CREATE ROLE resolvedesk_app LOGIN PASSWORD 'resolvedesk_app' "
-                    "NOSUPERUSER NOBYPASSRLS NOCREATEDB"
+                    "CREATE ROLE resolvedesk_app LOGIN PASSWORD 'resolvedesk_app' NOSUPERUSER NOBYPASSRLS NOCREATEDB"
                 )
             )
         bind.execute(
