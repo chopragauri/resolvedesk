@@ -53,6 +53,13 @@ export default function TicketPage({ params }: { params: Promise<{ ticketId: str
   if (ticket.isError || !ticket.data) return <p className="text-danger">This ticket is unavailable.</p>;
 
   const waiting = ticket.data.runs.at(-1)?.status === "waiting_approval";
+  const timeline = events.data ?? [];
+  const proposal = [...timeline].reverse().find((event) => event.action);
+  const gate = [...timeline].reverse().find((event) => event.gate)?.gate;
+  const rupees =
+    proposal?.amount_cents != null
+      ? `₹${(proposal.amount_cents / 100).toLocaleString("en-IN", { minimumFractionDigits: 2 })}`
+      : null;
 
   return (
     <section className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
@@ -95,6 +102,19 @@ export default function TicketPage({ params }: { params: Promise<{ ticketId: str
             }}
           >
             <h2 className="font-display text-xl">Approval</h2>
+            {proposal ? (
+              <p className="mt-2 text-sm" data-testid="proposal">
+                {proposal.action?.replaceAll("_", " ")}
+                {proposal.order_id ? ` · ${proposal.order_id}` : ""}
+                {rupees ? ` · ${rupees}` : ""}
+              </p>
+            ) : null}
+            {proposal?.policy_citations?.length ? (
+              <p className="mt-1 text-sm text-muted">Cited {proposal.policy_citations.join(", ")}</p>
+            ) : null}
+            {gate?.reasons?.length ? (
+              <p className="mt-1 text-sm text-muted">Gate {gate.reasons.join(", ")}</p>
+            ) : null}
             <label className="mt-3 block text-sm" htmlFor="amount">
               Edit amount in rupees
             </label>

@@ -144,6 +144,30 @@ async def test_agent_cannot_approve_above_the_limit(client: httpx.AsyncClient) -
 
 
 @pytest.mark.asyncio
+async def test_clarifying_question_resumes_the_same_run(client: httpx.AsyncClient) -> None:
+    customer = await _login(client, "rohan.mehta@example.test")
+    posted = await client.post(
+        "/messages",
+        json={"body": "bhai refund chahiye, item kharab hai"},
+        headers=_auth(customer),
+    )
+    assert posted.status_code == 200, posted.text
+    body = posted.json()
+    assert body["status"] == "waiting_customer"
+    ticket = await client.get(f"/tickets/{body['ticket_id']}", headers=_auth(customer))
+    messages = ticket.json()["messages"]
+    assert any(row["author_role"] == "agent" and "ord_rohan_" in row["body"] for row in messages)
+    answered = await client.post(
+        f"/runs/{body['run_id']}/reply",
+        json={"body": "ord_rohan_headphones"},
+        headers=_auth(customer),
+    )
+    assert answered.status_code == 200, answered.text
+    assert answered.json()["status"] == "waiting_approval"
+    assert answered.json()["run_id"] == body["run_id"]
+
+
+@pytest.mark.asyncio
 async def test_dev_login_is_absent_in_production(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("ENVIRONMENT", "production")
     monkeypatch.setenv("DEV_AUTH_ENABLED", "true")

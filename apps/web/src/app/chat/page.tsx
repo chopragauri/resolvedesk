@@ -13,6 +13,7 @@ type MessageResponse = {
 
 type TicketDetail = Ticket & {
   messages: { id: string; author_role: string; body: string }[];
+  runs: { id: string; status: string }[];
 };
 
 function statusLabel(status: string) {
@@ -40,9 +41,22 @@ export default function ChatPage() {
     queryFn: () => api<TicketDetail>(`/tickets/${activeId}`),
   });
 
+  const waitingRun = ticket.data?.runs.at(-1);
+  const waitingForCustomer = waitingRun?.status === "waiting_customer";
+  const waitingForStaff = waitingRun?.status === "waiting_approval";
   const send = useMutation({
-    mutationFn: (body: string) =>
-      api<MessageResponse>("/messages", { method: "POST", body: JSON.stringify({ body, ticket_id: ticketId }) }),
+    mutationFn: (body: string) => {
+      if (waitingForCustomer && waitingRun) {
+        return api<MessageResponse>(`/runs/${waitingRun.id}/reply`, {
+          method: "POST",
+          body: JSON.stringify({ body }),
+        });
+      }
+      return api<MessageResponse>("/messages", {
+        method: "POST",
+        body: JSON.stringify({ body, ticket_id: activeId }),
+      });
+    },
     onSuccess: (result) => {
       setTicketId(result.ticket_id);
       setText("");
@@ -119,12 +133,15 @@ export default function ChatPage() {
           <button
             type="submit"
             data-testid="send"
-            disabled={send.isPending || !text.trim()}
+            disabled={send.isPending || waitingForStaff || !text.trim()}
             className="rounded-full bg-accent px-5 py-2 text-accent-foreground disabled:opacity-50"
           >
-            {send.isPending ? "Sending…" : "Send"}
+            {send.isPending ? "Sending…" : waitingForCustomer ? "Reply" : "Send"}
           </button>
         </form>
+        {waitingForStaff ? (
+          <p className="mt-2 text-sm text-muted">A person on the desk is reviewing this. You can send another message after they answer.</p>
+        ) : null}
         {error ? <p className="mt-2 text-danger">{error}</p> : null}
       </div>
       <aside className="rounded-3xl border border-line bg-card p-4 text-sm text-muted">

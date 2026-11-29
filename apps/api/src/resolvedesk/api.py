@@ -14,7 +14,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 
 from resolvedesk.auth import Actor, decode_token, encode_dev_token
-from resolvedesk.clock import now
+from resolvedesk.clock import wall_now
 from resolvedesk.config import get_settings
 from resolvedesk.db import session_scope
 from resolvedesk.events import list_events
@@ -145,7 +145,7 @@ async def get_ticket(ticket_id: str, request: Request) -> dict[str, Any]:
         messages = list(
             (
                 await session.scalars(
-                    select(Message).where(Message.ticket_id == ticket_id).order_by(Message.created_at)
+                    select(Message).where(Message.ticket_id == ticket_id).order_by(Message.created_at, Message.id)
                 )
             ).all()
         )
@@ -173,7 +173,7 @@ async def get_ticket(ticket_id: str, request: Request) -> dict[str, Any]:
 
 async def _too_many(customer_id: str) -> bool:
     settings = get_settings()
-    cutoff = now() - timedelta(seconds=settings.rate_limit_window_seconds)
+    cutoff = wall_now() - timedelta(seconds=settings.rate_limit_window_seconds)
     async with session_scope("customer", customer_id) as session:
         count = await session.scalar(
             select(func.count())
@@ -296,7 +296,7 @@ async def post_customer_reply(run_id: str, body: ReplyIn, request: Request) -> d
                 ticket_id=run.ticket_id,
                 author_role="customer",
                 body=body.body,
-                created_at=now(),
+                created_at=wall_now(),
             )
         )
     outcome = await resume_run(
@@ -307,6 +307,7 @@ async def post_customer_reply(run_id: str, body: ReplyIn, request: Request) -> d
         ticket_id=run.ticket_id,
     )
     return {
+        "ticket_id": run.ticket_id,
         "run_id": run_id,
         "status": outcome["status"],
         "reply": outcome.get("reply"),
@@ -405,5 +406,15 @@ async def demo_run(run_id: str) -> dict[str, Any]:
 def _visible_payload(payload: dict[str, Any], actor: Actor) -> dict[str, Any]:
     if actor.role != "customer":
         return payload
-    allowed = {"node", "latency_ms", "status", "reply", "type", "action", "order_id", "amount_cents"}
+    allowed = {
+        "node",
+        "latency_ms",
+        "status",
+        "reply",
+        "type",
+        "action",
+        "order_id",
+        "amount_cents",
+        "question",
+    }
     return {key: value for key, value in payload.items() if key in allowed}

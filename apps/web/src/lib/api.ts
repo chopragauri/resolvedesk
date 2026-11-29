@@ -31,6 +31,10 @@ export type RunEvent = {
   status?: string;
   amount_cents?: number;
   order_id?: string;
+  reason_code?: string;
+  question?: string;
+  policy_citations?: string[];
+  gate?: { ok?: boolean; reasons?: string[] };
 };
 
 export function token(): string | null {

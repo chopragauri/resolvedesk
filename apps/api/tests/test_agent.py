@@ -24,6 +24,12 @@ async def ready() -> MemorySaver:
     return MemorySaver()
 
 
+def test_return_policy_question_is_not_a_refund() -> None:
+    proposal = propose("What is the return policy?", [])
+    assert proposal["action"] == "reply_only"
+    assert proposal["needs_clarification"] is False
+
+
 def test_language_and_injection_do_not_become_a_refund() -> None:
     assert detect_language("Please refund my hoodie") == "en"
     assert detect_language("कृपया रिफंड कर दीजिए") == "hi"

@@ -8,7 +8,7 @@ from typing import Any
 
 from langgraph.types import Command
 
-from resolvedesk.clock import now
+from resolvedesk.clock import wall_now
 from resolvedesk.config import get_settings
 from resolvedesk.db import session_scope
 from resolvedesk.events import append_event
@@ -28,15 +28,17 @@ async def _save_reply(customer_id: str, ticket_id: str, run_id: str, outcome: di
         run = await session.get(AgentRun, run_id)
         if ticket is not None:
             ticket.status = str(outcome["status"])
-            ticket.updated_at = now()
-        if outcome.get("reply"):
+            ticket.updated_at = wall_now()
+        question = (outcome.get("interrupt") or {}).get("question")
+        body = outcome.get("reply") or (question if outcome.get("status") == "waiting_customer" else None)
+        if body:
             session.add(
                 Message(
                     id=new_id("msg"),
                     ticket_id=ticket_id,
                     author_role="agent",
-                    body=str(outcome["reply"]),
-                    created_at=now(),
+                    body=str(body),
+                    created_at=wall_now(),
                 )
             )
         if run is not None:
@@ -50,7 +52,7 @@ async def _save_reply(customer_id: str, ticket_id: str, run_id: str, outcome: di
                 "estimated_cost_usd": None,
             }
             if outcome["status"] in {"resolved", "escalated"}:
-                run.finished_at = now()
+                run.finished_at = wall_now()
 
 
 def _snapshot_value(snapshot: Any) -> dict[str, Any]:
@@ -90,6 +92,8 @@ def _node_summary(partial: Any) -> dict[str, Any]:
         summary["order_id"] = proposal.get("order_id")
         summary["amount_cents"] = proposal.get("amount_cents")
         summary["reason_code"] = proposal.get("reason_code")
+        summary["policy_citations"] = proposal.get("policy_citations")
+        summary["question"] = proposal.get("clarifying_question")
     if isinstance(partial.get("gate"), dict):
         summary["gate"] = partial["gate"]
     if partial.get("reply"):
@@ -152,8 +156,8 @@ async def start_run(
                     status="open",
                     subject=message.strip()[:180] or "Support request",
                     language=detect_language(message),
-                    created_at=now(),
-                    updated_at=now(),
+                    created_at=wall_now(),
+                    updated_at=wall_now(),
                 )
             )
             await session.flush()
@@ -163,7 +167,7 @@ async def start_run(
                 ticket_id=ticket_id,
                 author_role="customer",
                 body=message,
-                created_at=now(),
+                created_at=wall_now(),
             )
         )
         session.add(
@@ -177,7 +181,7 @@ async def start_run(
                 provider=get_settings().llm_provider,
                 model_name=get_settings().llm_model or "fake",
                 usage={},
-                started_at=now(),
+                started_at=wall_now(),
             )
         )
     bind_server(customer_id)

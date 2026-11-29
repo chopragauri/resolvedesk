@@ -82,6 +82,12 @@ def keyword_intent(text: str) -> str:
         return "create_replacement"
     if _has(text, _CANCEL):
         return "cancel_order"
+    # "return policy" contains the refund word "return" but is a question.
+    if _has(text, _POLICY) and not _has(
+        text,
+        ("refund", "रिफंड", "money back", "damaged", "defective", "खराब", "wapas", "paisa", "paise"),
+    ):
+        return "reply_only"
     if _has(text, _REFUND):
         return "issue_refund"
     if _has(text, _ADDRESS):

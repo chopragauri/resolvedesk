@@ -51,14 +51,14 @@ export default function EvalsPage() {
           <p className="text-sm text-muted">
             Provider {report.data.provider} · model {report.data.model} · live provider {report.data.live_provider}
           </p>
-          <div className="h-64 w-full rounded-3xl border border-line bg-card p-4">
-            <ResponsiveContainer width="100%" height="100%">
+          <div className="h-64 w-full min-w-0 rounded-3xl border border-line bg-card p-4">
+            <ResponsiveContainer width="100%" height={220}>
               <BarChart data={rows}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="baseline" />
-                <YAxis domain={[0, 100]} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#3c352c" />
+                <XAxis dataKey="baseline" stroke="#b7aea3" />
+                <YAxis domain={[0, 100]} stroke="#b7aea3" />
                 <Tooltip />
-                <Bar dataKey="accuracy" fill="#8fd0b4" name="Correct action %" />
+                <Bar dataKey="accuracy" fill="#8fd0b4" name="Correct action %" radius={6} />
               </BarChart>
             </ResponsiveContainer>
           </div>
