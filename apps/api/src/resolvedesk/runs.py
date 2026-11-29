@@ -138,6 +138,7 @@ async def start_run(
     *,
     checkpointer: Any,
     ticket_id: str | None = None,
+    skip_gate: bool = False,
 ) -> dict[str, Any]:
     run_id = new_id("run")
     created_ticket = ticket_id is None
@@ -191,6 +192,7 @@ async def start_run(
             "steps": 0,
             "evidence": [],
             "tool_call_count": 0,
+            "skip_gate": skip_gate,
         },
         config,
         run_id=run_id,

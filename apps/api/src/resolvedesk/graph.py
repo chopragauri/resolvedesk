@@ -37,6 +37,7 @@ class AgentState(TypedDict, total=False):
     regate: bool
     steps: int
     tool_call_count: int
+    skip_gate: bool
 
 
 def _steps(state: AgentState, update: dict[str, Any]) -> dict[str, Any]:
@@ -219,6 +220,25 @@ async def approval(state: AgentState) -> dict[str, Any]:
     return _steps(state, update)
 
 
+async def dry_execute(state: AgentState) -> dict[str, Any]:
+    """Baseline B records the action it would take and does not write."""
+
+    proposal = dict(state.get("proposal") or {})
+    return _steps(
+        state,
+        {
+            "execution": {
+                "status": "completed",
+                "action": proposal.get("action"),
+                "order_id": proposal.get("order_id"),
+                "amount_cents": proposal.get("amount_cents"),
+                "dry_run": True,
+            },
+            "status": "resolved",
+        },
+    )
+
+
 async def execute(state: AgentState) -> dict[str, Any]:
     settings = get_settings()
     proposal = dict(state.get("proposal") or {})
@@ -287,6 +307,10 @@ def route_after_propose(state: AgentState) -> str:
         return _capped(state, "clarify")
     if proposal.get("action") == "escalate":
         return _capped(state, "escalate")
+    if state.get("skip_gate"):
+        if proposal.get("action") in MUTATING:
+            return _capped(state, "dry_execute")
+        return _capped(state, "reply")
     return _capped(state, "policy_gate")
 
 
@@ -324,17 +348,21 @@ def build_graph(checkpointer: Any) -> Any:
     graph.add_node("policy_gate", policy_gate)
     graph.add_node("approval", approval)
     graph.add_node("execute", execute)
+    graph.add_node("dry_execute", dry_execute)
     graph.add_node("reply", reply)
     graph.add_node("escalate", escalate)
     graph.add_edge(START, "intake")
     graph.add_conditional_edges("intake", route_after_intake, ["classify", "escalate"])
     graph.add_edge("classify", "gather")
     graph.add_edge("gather", "propose")
-    graph.add_conditional_edges("propose", route_after_propose, ["clarify", "policy_gate", "escalate"])
+    graph.add_conditional_edges(
+        "propose", route_after_propose, ["clarify", "policy_gate", "dry_execute", "reply", "escalate"]
+    )
     graph.add_edge("clarify", "classify")
     graph.add_conditional_edges("policy_gate", route_after_gate, ["approval", "execute", "reply", "escalate"])
     graph.add_conditional_edges("approval", route_after_approval, ["policy_gate", "execute", "reply", "escalate"])
     graph.add_edge("execute", "reply")
+    graph.add_edge("dry_execute", "reply")
     graph.add_edge("escalate", "reply")
     graph.add_edge("reply", END)
     return graph.compile(checkpointer=checkpointer)

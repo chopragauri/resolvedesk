@@ -30,7 +30,7 @@ packages = ["evals"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "session"
 asyncio_default_test_loop_scope = "session"
-testpaths = ["apps/api/tests"]
+testpaths = ["apps/api/tests", "evals/tests"]
 
 [tool.ruff]
 target-version = "py312"
@@ -42,6 +42,7 @@ select = ["E", "F", "I", "UP", "B"]
 
 [tool.ruff.lint.per-file-ignores]
 "apps/api/src/resolvedesk/catalog.py" = ["E501"]
+"evals/cases.py" = ["E501"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["resolvedesk", "evals"]

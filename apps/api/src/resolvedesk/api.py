@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
 from datetime import timedelta
+from pathlib import Path
 from typing import Any, Literal
 
 from fastapi import APIRouter, FastAPI, HTTPException, Query, Request
@@ -337,6 +339,67 @@ async def _graph_values(request: Request, run_id: str) -> dict[str, Any]:
     snapshot = await graph.aget_state({"configurable": {"thread_id": run_id}})
     values = snapshot.values or {}
     return dict(values)
+
+
+_ROOT = Path(__file__).resolve().parents[4]
+_DEMO = _ROOT / "demos"
+_REPORT = _ROOT / "evals" / "reports" / "latest.json"
+
+
+class EvalIn(BaseModel):
+    split: Literal["dev", "heldout", "adversarial"] = "heldout"
+
+
+@router.get("/evals/report")
+async def eval_report() -> dict[str, Any]:
+    if not _REPORT.exists():
+        return {"status": "not run"}
+    return json.loads(_REPORT.read_text(encoding="utf-8"))
+
+
+@router.post("/evals")
+async def start_eval(body: EvalIn, request: Request) -> dict[str, str]:
+    actor = await _actor(request)
+    if actor.role not in {"agent", "supervisor"}:
+        raise HTTPException(status_code=403, detail="staff only")
+    if getattr(request.app.state, "eval_task", None) and not request.app.state.eval_task.done():
+        raise HTTPException(status_code=409, detail="an eval is already running")
+
+    async def _run() -> None:
+        from evals.harness import run_split
+        from resolvedesk.config import get_settings
+
+        settings = get_settings()
+        report = await run_split(body.split)
+        report["status"] = "complete"
+        report["provider"] = settings.llm_provider
+        report["model"] = settings.llm_model or "fake"
+        report["live_provider"] = "not run" if settings.llm_provider == "fake" else settings.llm_provider
+        _REPORT.parent.mkdir(parents=True, exist_ok=True)
+        _REPORT.write_text(json.dumps(report), encoding="utf-8")
+
+    request.app.state.eval_task = asyncio.create_task(_run())
+    return {"status": "started", "split": body.split}
+
+
+@router.get("/demo/runs")
+async def demo_index() -> dict[str, Any]:
+    runs = []
+    if _DEMO.exists():
+        for path in sorted(_DEMO.glob("*.json")):
+            payload = json.loads(path.read_text(encoding="utf-8"))
+            runs.append({"id": payload["id"], "title": payload["title"], "language": payload.get("language")})
+    return {"items": runs}
+
+
+@router.get("/demo/runs/{run_id}")
+async def demo_run(run_id: str) -> dict[str, Any]:
+    if "/" in run_id or "\\" in run_id or ".." in run_id:
+        raise HTTPException(status_code=404, detail="demo not found")
+    path = _DEMO / f"{run_id}.json"
+    if not path.exists() or not path.resolve().is_relative_to(_DEMO.resolve()):
+        raise HTTPException(status_code=404, detail="demo not found")
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def _visible_payload(payload: dict[str, Any], actor: Actor) -> dict[str, Any]:
