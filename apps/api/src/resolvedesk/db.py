@@ -37,10 +37,16 @@ def get_sessionmaker() -> async_sessionmaker[AsyncSession]:
 
 async def dispose_engine() -> None:
     global _engine, _sessionmaker
-    if _engine is not None:
-        await _engine.dispose()
+    engine = _engine
     _engine = None
     _sessionmaker = None
+    if engine is None:
+        return
+    try:
+        await engine.dispose()
+    except Exception:
+        # A test loop may already be closed. Dropping the engine is enough.
+        return
 
 
 @asynccontextmanager

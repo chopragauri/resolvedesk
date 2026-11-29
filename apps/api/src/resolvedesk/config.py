@@ -11,9 +11,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     environment: str = "local"
-    database_url: str = (
-        "postgresql+asyncpg://resolvedesk_app:resolvedesk_app@localhost:5432/resolvedesk"
-    )
+    database_url: str = "postgresql+asyncpg://resolvedesk_app:resolvedesk_app@localhost:5432/resolvedesk"
     migrate_database_url: str = "postgresql+asyncpg://gaurichopra@localhost:5432/resolvedesk"
     checkpoint_database_url: str = "postgresql://gaurichopra@localhost:5432/resolvedesk"
     checkpoint_prepare_threshold: str = "0"

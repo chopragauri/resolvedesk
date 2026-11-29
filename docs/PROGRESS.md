@@ -3,11 +3,12 @@
 ## Done
 
 - Local git repository on `main`. Commit author is `chopragauri`. No remote.
-- Plan and decisions written.
+- Phase 1 scaffold, migration, health check.
+- Phase 2 simulated catalog, policy markdown, full-text search, machine-readable gate, RLS tests.
 
 ## Next
 
-- Phase 1: lock dependencies, migrate the test database, pass health, lint, types, and tests, then commit.
+- Phase 3: MCP read tools, LangGraph, one-ticket CLI.
 
 ## Blockers
 
