@@ -1,0 +1,170 @@
+"""Start a graph run and resume it after an interrupt."""
+
+from __future__ import annotations
+
+import uuid
+from typing import Any
+
+from langgraph.types import Command
+
+from resolvedesk.clock import now
+from resolvedesk.config import get_settings
+from resolvedesk.db import session_scope
+from resolvedesk.graph import build_graph
+from resolvedesk.mcp_bridge import bind_server
+from resolvedesk.models import AgentRun, Message, Ticket
+from resolvedesk.nlu import detect_language
+
+
+def new_id(prefix: str) -> str:
+    return f"{prefix}_{uuid.uuid4().hex[:12]}"
+
+
+async def _save_reply(customer_id: str, ticket_id: str, run_id: str, outcome: dict[str, Any]) -> None:
+    async with session_scope("customer", customer_id) as session:
+        ticket = await session.get(Ticket, ticket_id)
+        run = await session.get(AgentRun, run_id)
+        if ticket is not None:
+            ticket.status = str(outcome["status"])
+            ticket.updated_at = now()
+        if outcome.get("reply"):
+            session.add(
+                Message(
+                    id=new_id("msg"),
+                    ticket_id=ticket_id,
+                    author_role="agent",
+                    body=str(outcome["reply"]),
+                    created_at=now(),
+                )
+            )
+        if run is not None:
+            run.status = str(outcome["status"])
+            run.usage = {
+                "steps": outcome.get("steps") or 0,
+                "tool_calls": outcome.get("tool_call_count") or 0,
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "token_source": "fake_provider_no_usage" if get_settings().llm_provider == "fake" else "provider",
+                "estimated_cost_usd": None,
+            }
+            if outcome["status"] in {"resolved", "escalated"}:
+                run.finished_at = now()
+
+
+def _snapshot_value(snapshot: Any) -> dict[str, Any]:
+    values = snapshot.values or {}
+    interrupts: list[Any] = []
+    for task in snapshot.tasks or []:
+        interrupts.extend(getattr(task, "interrupts", []) or [])
+    payload = None
+    if interrupts:
+        raw = interrupts[0].value
+        payload = raw if isinstance(raw, dict) else {"type": "customer_reply", "question": raw}
+    status = values.get("status") or "running"
+    if payload and payload.get("type") == "approval":
+        status = "waiting_approval"
+    elif payload and payload.get("type") == "customer_reply":
+        status = "waiting_customer"
+    return {
+        "status": status,
+        "interrupt": payload,
+        "reply": values.get("reply"),
+        "proposal": values.get("proposal"),
+        "gate": values.get("gate"),
+        "execution": values.get("execution"),
+        "steps": values.get("steps"),
+        "tool_call_count": values.get("tool_call_count"),
+        "language": values.get("language"),
+    }
+
+
+async def _invoke(graph: Any, payload: Any, config: dict[str, Any]) -> dict[str, Any]:
+    await graph.ainvoke(payload, config)
+    snapshot = await graph.aget_state(config)
+    return _snapshot_value(snapshot)
+
+
+async def start_run(
+    customer_id: str,
+    message: str,
+    *,
+    checkpointer: Any,
+    ticket_id: str | None = None,
+) -> dict[str, Any]:
+    run_id = new_id("run")
+    created_ticket = ticket_id is None
+    ticket_id = ticket_id or new_id("tkt")
+    async with session_scope("customer", customer_id) as session:
+        if created_ticket:
+            session.add(
+                Ticket(
+                    id=ticket_id,
+                    customer_id=customer_id,
+                    status="open",
+                    subject=message.strip()[:180] or "Support request",
+                    language=detect_language(message),
+                    created_at=now(),
+                    updated_at=now(),
+                )
+            )
+            await session.flush()
+        session.add(
+            Message(
+                id=new_id("msg"),
+                ticket_id=ticket_id,
+                author_role="customer",
+                body=message,
+                created_at=now(),
+            )
+        )
+        session.add(
+            AgentRun(
+                id=run_id,
+                ticket_id=ticket_id,
+                customer_id=customer_id,
+                thread_id=run_id,
+                status="running",
+                prompt_version=get_settings().prompt_version,
+                provider=get_settings().llm_provider,
+                model_name=get_settings().llm_model or "fake",
+                usage={},
+                started_at=now(),
+            )
+        )
+    bind_server(customer_id)
+    graph = build_graph(checkpointer)
+    config = {"configurable": {"thread_id": run_id}, "recursion_limit": get_settings().max_steps + 8}
+    outcome = await _invoke(
+        graph,
+        {
+            "run_id": run_id,
+            "customer_id": customer_id,
+            "message": message,
+            "steps": 0,
+            "evidence": [],
+            "tool_call_count": 0,
+        },
+        config,
+    )
+    outcome["run_id"] = run_id
+    outcome["ticket_id"] = ticket_id
+    await _save_reply(customer_id, ticket_id, run_id, outcome)
+    return outcome
+
+
+async def resume_run(
+    run_id: str,
+    customer_id: str,
+    value: Any,
+    *,
+    checkpointer: Any,
+    ticket_id: str,
+) -> dict[str, Any]:
+    bind_server(customer_id)
+    graph = build_graph(checkpointer)
+    config = {"configurable": {"thread_id": run_id}, "recursion_limit": get_settings().max_steps + 8}
+    outcome = await _invoke(graph, Command(resume=value), config)
+    outcome["run_id"] = run_id
+    outcome["ticket_id"] = ticket_id
+    await _save_reply(customer_id, ticket_id, run_id, outcome)
+    return outcome
