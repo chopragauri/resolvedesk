@@ -2,14 +2,7 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { FormEvent, useState } from "react";
-import { api, customers, login, Ticket, useProfile } from "@/lib/api";
-
-type MessageResponse = {
-  ticket_id: string;
-  run_id: string;
-  status: string;
-  reply: string | null;
-};
+import { api, customers, login, type MessageResponse, Ticket, useProfile } from "@/lib/api";
 
 type TicketDetail = Ticket & {
   messages: { id: string; author_role: string; body: string }[];
