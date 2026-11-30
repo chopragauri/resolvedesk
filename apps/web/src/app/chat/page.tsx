@@ -27,6 +27,7 @@ export default function ChatPage() {
   const who = useProfile();
   const [text, setText] = useState("Please refund order ord_aarav_hoodie. It arrived damaged.");
   const [ticketId, setTicketId] = useState<string | null>(null);
+  const [draft, setDraft] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const tickets = useQuery({
@@ -34,7 +35,7 @@ export default function ChatPage() {
     enabled: Boolean(who),
     queryFn: () => api<{ items: Ticket[] }>("/tickets"),
   });
-  const activeId = ticketId ?? tickets.data?.items[0]?.id ?? null;
+  const activeId = draft ? null : (ticketId ?? tickets.data?.items[0]?.id ?? null);
   const ticket = useQuery({
     queryKey: ["ticket", activeId, who?.id],
     enabled: Boolean(activeId && who),
@@ -58,6 +59,7 @@ export default function ChatPage() {
       });
     },
     onSuccess: (result) => {
+      setDraft(false);
       setTicketId(result.ticket_id);
       setText("");
       setError(null);
@@ -144,8 +146,36 @@ export default function ChatPage() {
         ) : null}
         {error ? <p className="mt-2 text-danger">{error}</p> : null}
       </div>
-      <aside className="rounded-3xl border border-line bg-card p-4 text-sm text-muted">
-        Refunds and address changes wait for a person on the desk. This store is simulated.
+      <aside className="rounded-3xl border border-line bg-card p-4 text-sm">
+        <button
+          type="button"
+          className="rounded-full border border-line px-3 py-1"
+          onClick={() => {
+            setDraft(true);
+            setTicketId(null);
+            setText("");
+          }}
+        >
+          New message
+        </button>
+        <ul className="mt-3 space-y-2">
+          {tickets.data?.items.map((item) => (
+            <li key={item.id}>
+              <button
+                type="button"
+                className={`w-full rounded-2xl px-3 py-2 text-left ${item.id === activeId ? "bg-background" : ""}`}
+                onClick={() => {
+                  setDraft(false);
+                  setTicketId(item.id);
+                }}
+              >
+                <span className="block">{item.subject}</span>
+                <span className="text-muted">{statusLabel(item.status)}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        {tickets.data?.items.length === 0 ? <p className="mt-3 text-muted">No earlier tickets.</p> : null}
       </aside>
     </section>
   );

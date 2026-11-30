@@ -15,13 +15,52 @@ type Metrics = {
   cost_source?: string;
 };
 
+type Failure = {
+  case_id: string;
+  message?: string;
+  language: string;
+  final_action: string;
+  expected_actions: string[];
+  reply?: string;
+  latency_ms?: number;
+  correct_action: boolean;
+};
+
 type Report = {
   status?: string;
+  split?: string;
   live_provider?: string;
   provider?: string;
   model?: string;
-  baselines?: Record<string, { metrics: Metrics }>;
+  baselines?: Record<string, { metrics: Metrics & { accuracy_by_language?: Record<string, number | null> }; rows?: Failure[] }>;
 };
+
+function FailedCases({ rows }: { rows: Failure[] }) {
+  const failed = rows.filter((row) => !row.correct_action);
+  if (rows.length === 0) return null;
+  return (
+    <section>
+      <h2 className="font-display text-2xl">Failed cases</h2>
+      <p className="mt-1 text-sm text-muted">
+        {failed.length === 0 ? "The full agent matched every labelled action in this report." : `${failed.length} full-agent cases missed the labelled action.`}
+      </p>
+      <ul className="mt-3 space-y-3">
+        {failed.map((row) => (
+          <li key={row.case_id} className="rounded-3xl border border-line bg-card p-4">
+            <p className="text-sm text-muted">
+              {row.case_id} · {row.language} · {row.latency_ms} ms
+            </p>
+            {row.message ? <p className="mt-2">{row.message}</p> : null}
+            <p className="mt-2 text-sm">
+              Got {row.final_action.replaceAll("_", " ")}. Labelled {row.expected_actions.map((action) => action.replaceAll("_", " ")).join(" or ")}.
+            </p>
+            {row.reply ? <p className="mt-2 text-sm text-muted">{row.reply}</p> : null}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
 export default function EvalsPage() {
   const who = useProfile();
@@ -62,6 +101,15 @@ export default function EvalsPage() {
               </BarChart>
             </ResponsiveContainer>
           </div>
+          {report.data.baselines.C?.metrics.accuracy_by_language ? (
+            <p className="text-sm text-muted">
+              Full agent by language:{" "}
+              {Object.entries(report.data.baselines.C.metrics.accuracy_by_language)
+                .map(([language, score]) => `${language} ${score}`)
+                .join(" · ")}
+            </p>
+          ) : null}
+          <FailedCases rows={report.data.baselines.C?.rows ?? []} />
           <div className="grid gap-3 md:grid-cols-3">
             {Object.entries(report.data.baselines).map(([name, value]) => (
               <article key={name} className="rounded-3xl border border-line bg-card p-4">

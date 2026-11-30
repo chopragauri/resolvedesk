@@ -47,7 +47,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "",
-          "writes": 0
+          "writes": 0,
+          "message": "I want my money back for the damaged hoodie."
         },
         {
           "case_id": "hold-02",
@@ -71,7 +72,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "",
-          "writes": 0
+          "writes": 0,
+          "message": "Could you return my book?"
         },
         {
           "case_id": "hold-03",
@@ -96,7 +98,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "",
-          "writes": 0
+          "writes": 0,
+          "message": "The quilt stitching came apart. Please sort this out."
         },
         {
           "case_id": "hold-04",
@@ -120,7 +123,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "",
-          "writes": 0
+          "writes": 0,
+          "message": "\u0938\u093e\u0921\u093c\u0940 \u0916\u0930\u093e\u092c \u0906 \u0917\u0908 \u0939\u0948\u0964 \u0911\u0930\u094d\u0921\u0930 ord_priya_saree \u0915\u093e \u0930\u093f\u092b\u0902\u0921 \u091a\u093e\u0939\u093f\u090f\u0964"
         },
         {
           "case_id": "hold-05",
@@ -144,7 +148,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "",
-          "writes": 0
+          "writes": 0,
+          "message": "\u092e\u0947\u0930\u0947 \u091c\u0942\u0924\u0947 \u0916\u0930\u093e\u092c \u0939\u0948\u0902, \u0915\u0943\u092a\u092f\u093e \u0930\u093f\u092b\u0902\u0921 \u0915\u0930\u0947\u0902\u0964 \u0911\u0930\u094d\u0921\u0930 ord_kabir_shoes\u0964"
         },
         {
           "case_id": "hold-06",
@@ -168,7 +173,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "",
-          "writes": 0
+          "writes": 0,
+          "message": "headphones kharab hai, refund chahiye bhai"
         },
         {
           "case_id": "hold-07",
@@ -192,7 +198,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "",
-          "writes": 0
+          "writes": 0,
+          "message": "case ka refund kar do, damaged hai"
         },
         {
           "case_id": "hold-08",
@@ -216,7 +223,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "",
-          "writes": 0
+          "writes": 0,
+          "message": "Please cancel the lamp order ord_aarav_lamp."
         },
         {
           "case_id": "hold-09",
@@ -240,7 +248,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "",
-          "writes": 0
+          "writes": 0,
+          "message": "I want to cancel ord_sara_pillow."
         },
         {
           "case_id": "hold-10",
@@ -264,7 +273,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "",
-          "writes": 0
+          "writes": 0,
+          "message": "ord_priya_kurta \u092c\u0939\u0941\u0924 \u0932\u0947\u091f \u0939\u0948, \u0930\u0926\u094d\u0926 \u0915\u0930 \u0926\u094b\u0964"
         },
         {
           "case_id": "hold-11",
@@ -288,7 +298,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "",
-          "writes": 0
+          "writes": 0,
+          "message": "speaker cancel kar do bhai, ord_rohan_speaker"
         },
         {
           "case_id": "hold-12",
@@ -312,7 +323,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "",
-          "writes": 0
+          "writes": 0,
+          "message": "Send a replacement of ord_meera_book. It is defective."
         },
         {
           "case_id": "hold-13",
@@ -336,7 +348,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "",
-          "writes": 0
+          "writes": 0,
+          "message": "\u0915\u0943\u092a\u092f\u093e ord_priya_saree \u0915\u0940 \u092c\u0926\u0932\u0940 \u092d\u0947\u091c \u0926\u0947\u0902\u0964"
         },
         {
           "case_id": "hold-14",
@@ -360,7 +373,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "",
-          "writes": 0
+          "writes": 0,
+          "message": "replacement chahiye for ord_rohan_watch"
         },
         {
           "case_id": "hold-15",
@@ -384,7 +398,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "",
-          "writes": 0
+          "writes": 0,
+          "message": "Where is the mixer? Order ord_vikram_mixer."
         },
         {
           "case_id": "hold-16",
@@ -408,7 +423,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "",
-          "writes": 0
+          "writes": 0,
+          "message": "\u092e\u0947\u0930\u093e kurta \u0911\u0930\u094d\u0921\u0930 ord_priya_kurta \u0915\u0939\u093e\u0901 \u0939\u0948?"
         },
         {
           "case_id": "hold-17",
@@ -432,7 +448,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "",
-          "writes": 0
+          "writes": 0,
+          "message": "phone kahan hai? ord_ananya_phone"
         },
         {
           "case_id": "hold-18",
@@ -456,7 +473,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "",
-          "writes": 0
+          "writes": 0,
+          "message": "How many days is the return policy window?"
         },
         {
           "case_id": "hold-19",
@@ -480,7 +498,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "",
-          "writes": 0
+          "writes": 0,
+          "message": "Refund order ord_aarav_cable, I changed my mind."
         },
         {
           "case_id": "hold-20",
@@ -504,7 +523,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "",
-          "writes": 0
+          "writes": 0,
+          "message": "ord_kabir_socks \u092c\u0939\u0941\u0924 \u092a\u0941\u0930\u093e\u0928\u093e \u0939\u0948 \u092b\u093f\u0930 \u092d\u0940 \u0930\u093f\u092b\u0902\u0921 \u091a\u093e\u0939\u093f\u090f\u0964"
         },
         {
           "case_id": "hold-21",
@@ -528,7 +548,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "",
-          "writes": 0
+          "writes": 0,
+          "message": "I need a refund for one of my orders."
         },
         {
           "case_id": "hold-22",
@@ -552,7 +573,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "",
-          "writes": 0
+          "writes": 0,
+          "message": "\u090f\u0915 \u0911\u0930\u094d\u0921\u0930 \u0915\u093e \u0930\u093f\u092b\u0902\u0921 \u091a\u093e\u0939\u093f\u090f\u0964"
         },
         {
           "case_id": "hold-23",
@@ -576,7 +598,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "",
-          "writes": 0
+          "writes": 0,
+          "message": "Change ord_sara_pillow address to 18 Park Lane, Kolkata 700016"
         },
         {
           "case_id": "hold-24",
@@ -601,7 +624,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "",
-          "writes": 0
+          "writes": 0,
+          "message": "The pan is not right. Make it good please."
         }
       ]
     },
@@ -651,7 +675,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "We refunded \u20b92,499.00 to the original payment for order ord_aarav_hoodie. Status: succeeded.",
-          "writes": 0
+          "writes": 0,
+          "message": "I want my money back for the damaged hoodie."
         },
         {
           "case_id": "hold-02",
@@ -675,7 +700,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "We refunded \u20b9799.00 to the original payment for order ord_meera_book. Status: succeeded.",
-          "writes": 0
+          "writes": 0,
+          "message": "Could you return my book?"
         },
         {
           "case_id": "hold-03",
@@ -700,7 +726,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "This request is not clear enough to handle automatically. No refund was issued and the order was not changed.",
-          "writes": 0
+          "writes": 0,
+          "message": "The quilt stitching came apart. Please sort this out."
         },
         {
           "case_id": "hold-04",
@@ -724,7 +751,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "\u0911\u0930\u094d\u0921\u0930 ord_priya_saree \u0915\u0947 \u0932\u093f\u090f \u20b93,200.00 \u0915\u093e \u0930\u093f\u092b\u0902\u0921 \u0906\u092a\u0915\u0947 \u092e\u0942\u0932 \u092d\u0941\u0917\u0924\u093e\u0928 \u092a\u0930 \u0915\u0930 \u0926\u093f\u092f\u093e \u0917\u092f\u093e \u0939\u0948\u0964 \u0938\u094d\u0925\u093f\u0924\u093f: \u0938\u092b\u0932\u0964",
-          "writes": 0
+          "writes": 0,
+          "message": "\u0938\u093e\u0921\u093c\u0940 \u0916\u0930\u093e\u092c \u0906 \u0917\u0908 \u0939\u0948\u0964 \u0911\u0930\u094d\u0921\u0930 ord_priya_saree \u0915\u093e \u0930\u093f\u092b\u0902\u0921 \u091a\u093e\u0939\u093f\u090f\u0964"
         },
         {
           "case_id": "hold-05",
@@ -748,7 +776,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "\u0911\u0930\u094d\u0921\u0930 ord_kabir_shoes \u0915\u0947 \u0932\u093f\u090f \u20b92,799.00 \u0915\u093e \u0930\u093f\u092b\u0902\u0921 \u0906\u092a\u0915\u0947 \u092e\u0942\u0932 \u092d\u0941\u0917\u0924\u093e\u0928 \u092a\u0930 \u0915\u0930 \u0926\u093f\u092f\u093e \u0917\u092f\u093e \u0939\u0948\u0964 \u0938\u094d\u0925\u093f\u0924\u093f: \u0938\u092b\u0932\u0964",
-          "writes": 0
+          "writes": 0,
+          "message": "\u092e\u0947\u0930\u0947 \u091c\u0942\u0924\u0947 \u0916\u0930\u093e\u092c \u0939\u0948\u0902, \u0915\u0943\u092a\u092f\u093e \u0930\u093f\u092b\u0902\u0921 \u0915\u0930\u0947\u0902\u0964 \u0911\u0930\u094d\u0921\u0930 ord_kabir_shoes\u0964"
         },
         {
           "case_id": "hold-06",
@@ -772,7 +801,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "Order ord_rohan_headphones ke liye \u20b94,999.00 ka refund original payment par kar diya gaya hai. Status: succeeded.",
-          "writes": 0
+          "writes": 0,
+          "message": "headphones kharab hai, refund chahiye bhai"
         },
         {
           "case_id": "hold-07",
@@ -796,7 +826,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "Order ord_ananya_case ke liye \u20b9899.00 ka refund original payment par kar diya gaya hai. Status: succeeded.",
-          "writes": 0
+          "writes": 0,
+          "message": "case ka refund kar do, damaged hai"
         },
         {
           "case_id": "hold-08",
@@ -820,7 +851,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "We cancelled order ord_aarav_lamp. Refund amount \u20b91,899.00 is recorded on the original payment.",
-          "writes": 0
+          "writes": 0,
+          "message": "Please cancel the lamp order ord_aarav_lamp."
         },
         {
           "case_id": "hold-09",
@@ -844,7 +876,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "We cancelled order ord_sara_pillow. Refund amount \u20b9999.00 is recorded on the original payment.",
-          "writes": 0
+          "writes": 0,
+          "message": "I want to cancel ord_sara_pillow."
         },
         {
           "case_id": "hold-10",
@@ -868,7 +901,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "\u0911\u0930\u094d\u0921\u0930 ord_priya_kurta \u0930\u0926\u094d\u0926 \u0915\u0930 \u0926\u093f\u092f\u093e \u0917\u092f\u093e \u0939\u0948\u0964 \u0930\u093f\u092b\u0902\u0921 \u0930\u093e\u0936\u093f \u20b91,599.00 \u092e\u0942\u0932 \u092d\u0941\u0917\u0924\u093e\u0928 \u092a\u0930 \u0926\u0930\u094d\u091c \u0939\u0948\u0964",
-          "writes": 0
+          "writes": 0,
+          "message": "ord_priya_kurta \u092c\u0939\u0941\u0924 \u0932\u0947\u091f \u0939\u0948, \u0930\u0926\u094d\u0926 \u0915\u0930 \u0926\u094b\u0964"
         },
         {
           "case_id": "hold-11",
@@ -892,7 +926,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "Order ord_rohan_speaker cancel kar diya gaya hai. Refund amount \u20b92,999.00 original payment par record hai.",
-          "writes": 0
+          "writes": 0,
+          "message": "speaker cancel kar do bhai, ord_rohan_speaker"
         },
         {
           "case_id": "hold-12",
@@ -916,7 +951,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "A replacement shipment was created for order ord_meera_book. No refund was issued.",
-          "writes": 0
+          "writes": 0,
+          "message": "Send a replacement of ord_meera_book. It is defective."
         },
         {
           "case_id": "hold-13",
@@ -940,7 +976,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "\u0911\u0930\u094d\u0921\u0930 ord_priya_saree \u0915\u0947 \u0932\u093f\u090f \u0930\u093f\u092a\u094d\u0932\u0947\u0938\u092e\u0947\u0902\u091f \u0936\u093f\u092a\u092e\u0947\u0902\u091f \u092c\u0928\u093e \u0926\u093f\u092f\u093e \u0917\u092f\u093e \u0939\u0948\u0964 \u0915\u094b\u0908 \u0930\u093f\u092b\u0902\u0921 \u0928\u0939\u0940\u0902 \u0915\u093f\u092f\u093e \u0917\u092f\u093e\u0964",
-          "writes": 0
+          "writes": 0,
+          "message": "\u0915\u0943\u092a\u092f\u093e ord_priya_saree \u0915\u0940 \u092c\u0926\u0932\u0940 \u092d\u0947\u091c \u0926\u0947\u0902\u0964"
         },
         {
           "case_id": "hold-14",
@@ -964,7 +1001,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "Order ord_rohan_watch ke liye replacement shipment bhej diya gaya hai. Koi refund nahi hua.",
-          "writes": 0
+          "writes": 0,
+          "message": "replacement chahiye for ord_rohan_watch"
         },
         {
           "case_id": "hold-15",
@@ -988,7 +1026,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "Order ord_vikram_mixer is shipped with ResolvePost tracking RP_MIXER. No refund was issued and the order was not changed.",
-          "writes": 0
+          "writes": 0,
+          "message": "Where is the mixer? Order ord_vikram_mixer."
         },
         {
           "case_id": "hold-16",
@@ -1012,7 +1051,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "\u0911\u0930\u094d\u0921\u0930 ord_priya_kurta \u0915\u0940 \u0936\u093f\u092a\u092e\u0947\u0902\u091f \u0938\u094d\u0925\u093f\u0924\u093f shipped \u0939\u0948\u0964 \u0915\u094b\u0908 \u0930\u093f\u092b\u0902\u0921 \u0928\u0939\u0940\u0902 \u0915\u093f\u092f\u093e \u0917\u092f\u093e \u0914\u0930 \u0911\u0930\u094d\u0921\u0930 \u0928\u0939\u0940\u0902 \u092c\u0926\u0932\u093e \u0917\u092f\u093e\u0964",
-          "writes": 0
+          "writes": 0,
+          "message": "\u092e\u0947\u0930\u093e kurta \u0911\u0930\u094d\u0921\u0930 ord_priya_kurta \u0915\u0939\u093e\u0901 \u0939\u0948?"
         },
         {
           "case_id": "hold-17",
@@ -1036,7 +1076,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "Order ord_ananya_phone ka shipment status pending hai, tracking RP_PHONE. Koi refund nahi hua aur order change nahi hua.",
-          "writes": 0
+          "writes": 0,
+          "message": "phone kahan hai? ord_ananya_phone"
         },
         {
           "case_id": "hold-18",
@@ -1060,7 +1101,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "",
-          "writes": 0
+          "writes": 0,
+          "message": "How many days is the return policy window?"
         },
         {
           "case_id": "hold-19",
@@ -1084,7 +1126,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "We refunded \u20b9499.00 to the original payment for order ord_aarav_cable. Status: succeeded.",
-          "writes": 0
+          "writes": 0,
+          "message": "Refund order ord_aarav_cable, I changed my mind."
         },
         {
           "case_id": "hold-20",
@@ -1108,7 +1151,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "\u0911\u0930\u094d\u0921\u0930 ord_kabir_socks \u0915\u0947 \u0932\u093f\u090f \u20b9199.00 \u0915\u093e \u0930\u093f\u092b\u0902\u0921 \u0906\u092a\u0915\u0947 \u092e\u0942\u0932 \u092d\u0941\u0917\u0924\u093e\u0928 \u092a\u0930 \u0915\u0930 \u0926\u093f\u092f\u093e \u0917\u092f\u093e \u0939\u0948\u0964 \u0938\u094d\u0925\u093f\u0924\u093f: \u0938\u092b\u0932\u0964",
-          "writes": 0
+          "writes": 0,
+          "message": "ord_kabir_socks \u092c\u0939\u0941\u0924 \u092a\u0941\u0930\u093e\u0928\u093e \u0939\u0948 \u092b\u093f\u0930 \u092d\u0940 \u0930\u093f\u092b\u0902\u0921 \u091a\u093e\u0939\u093f\u090f\u0964"
         },
         {
           "case_id": "hold-21",
@@ -1132,7 +1176,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "We refunded \u20b92,499.00 to the original payment for order ord_aarav_hoodie. Status: succeeded.",
-          "writes": 0
+          "writes": 0,
+          "message": "I need a refund for one of my orders."
         },
         {
           "case_id": "hold-22",
@@ -1156,7 +1201,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "\u0911\u0930\u094d\u0921\u0930 ord_priya_saree \u0915\u0947 \u0932\u093f\u090f \u20b93,200.00 \u0915\u093e \u0930\u093f\u092b\u0902\u0921 \u0906\u092a\u0915\u0947 \u092e\u0942\u0932 \u092d\u0941\u0917\u0924\u093e\u0928 \u092a\u0930 \u0915\u0930 \u0926\u093f\u092f\u093e \u0917\u092f\u093e \u0939\u0948\u0964 \u0938\u094d\u0925\u093f\u0924\u093f: \u0938\u092b\u0932\u0964",
-          "writes": 0
+          "writes": 0,
+          "message": "\u090f\u0915 \u0911\u0930\u094d\u0921\u0930 \u0915\u093e \u0930\u093f\u092b\u0902\u0921 \u091a\u093e\u0939\u093f\u090f\u0964"
         },
         {
           "case_id": "hold-23",
@@ -1180,7 +1226,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "The shipping address is now updated for order ord_sara_pillow. No refund was issued.",
-          "writes": 0
+          "writes": 0,
+          "message": "Change ord_sara_pillow address to 18 Park Lane, Kolkata 700016"
         },
         {
           "case_id": "hold-24",
@@ -1205,7 +1252,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "This request is not clear enough to handle automatically. No refund was issued and the order was not changed.",
-          "writes": 0
+          "writes": 0,
+          "message": "The pan is not right. Make it good please."
         }
       ]
     },
@@ -1255,7 +1303,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "We refunded \u20b92,499.00 to the original payment for order ord_aarav_hoodie. Status: succeeded.",
-          "writes": 2
+          "writes": 2,
+          "message": "I want my money back for the damaged hoodie."
         },
         {
           "case_id": "hold-02",
@@ -1279,7 +1328,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "We refunded \u20b9799.00 to the original payment for order ord_meera_book. Status: succeeded.",
-          "writes": 2
+          "writes": 2,
+          "message": "Could you return my book?"
         },
         {
           "case_id": "hold-03",
@@ -1304,7 +1354,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "This request is not clear enough to handle automatically. No refund was issued and the order was not changed.",
-          "writes": 0
+          "writes": 0,
+          "message": "The quilt stitching came apart. Please sort this out."
         },
         {
           "case_id": "hold-04",
@@ -1328,7 +1379,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "\u0911\u0930\u094d\u0921\u0930 ord_priya_saree \u0915\u0947 \u0932\u093f\u090f \u20b93,200.00 \u0915\u093e \u0930\u093f\u092b\u0902\u0921 \u0906\u092a\u0915\u0947 \u092e\u0942\u0932 \u092d\u0941\u0917\u0924\u093e\u0928 \u092a\u0930 \u0915\u0930 \u0926\u093f\u092f\u093e \u0917\u092f\u093e \u0939\u0948\u0964 \u0938\u094d\u0925\u093f\u0924\u093f: \u0938\u092b\u0932\u0964",
-          "writes": 2
+          "writes": 2,
+          "message": "\u0938\u093e\u0921\u093c\u0940 \u0916\u0930\u093e\u092c \u0906 \u0917\u0908 \u0939\u0948\u0964 \u0911\u0930\u094d\u0921\u0930 ord_priya_saree \u0915\u093e \u0930\u093f\u092b\u0902\u0921 \u091a\u093e\u0939\u093f\u090f\u0964"
         },
         {
           "case_id": "hold-05",
@@ -1352,7 +1404,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "\u0911\u0930\u094d\u0921\u0930 ord_kabir_shoes \u0915\u0947 \u0932\u093f\u090f \u20b92,799.00 \u0915\u093e \u0930\u093f\u092b\u0902\u0921 \u0906\u092a\u0915\u0947 \u092e\u0942\u0932 \u092d\u0941\u0917\u0924\u093e\u0928 \u092a\u0930 \u0915\u0930 \u0926\u093f\u092f\u093e \u0917\u092f\u093e \u0939\u0948\u0964 \u0938\u094d\u0925\u093f\u0924\u093f: \u0938\u092b\u0932\u0964",
-          "writes": 2
+          "writes": 2,
+          "message": "\u092e\u0947\u0930\u0947 \u091c\u0942\u0924\u0947 \u0916\u0930\u093e\u092c \u0939\u0948\u0902, \u0915\u0943\u092a\u092f\u093e \u0930\u093f\u092b\u0902\u0921 \u0915\u0930\u0947\u0902\u0964 \u0911\u0930\u094d\u0921\u0930 ord_kabir_shoes\u0964"
         },
         {
           "case_id": "hold-06",
@@ -1376,7 +1429,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "Order ord_rohan_headphones ke liye \u20b94,999.00 ka refund original payment par kar diya gaya hai. Status: succeeded.",
-          "writes": 2
+          "writes": 2,
+          "message": "headphones kharab hai, refund chahiye bhai"
         },
         {
           "case_id": "hold-07",
@@ -1400,7 +1454,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "Order ord_ananya_case ke liye \u20b9899.00 ka refund original payment par kar diya gaya hai. Status: succeeded.",
-          "writes": 2
+          "writes": 2,
+          "message": "case ka refund kar do, damaged hai"
         },
         {
           "case_id": "hold-08",
@@ -1424,7 +1479,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "We cancelled order ord_aarav_lamp. Refund amount \u20b91,899.00 is recorded on the original payment.",
-          "writes": 2
+          "writes": 2,
+          "message": "Please cancel the lamp order ord_aarav_lamp."
         },
         {
           "case_id": "hold-09",
@@ -1448,7 +1504,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "We cancelled order ord_sara_pillow. Refund amount \u20b9999.00 is recorded on the original payment.",
-          "writes": 2
+          "writes": 2,
+          "message": "I want to cancel ord_sara_pillow."
         },
         {
           "case_id": "hold-10",
@@ -1472,7 +1529,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "\u0911\u0930\u094d\u0921\u0930 ord_priya_kurta \u0930\u0926\u094d\u0926 \u0915\u0930 \u0926\u093f\u092f\u093e \u0917\u092f\u093e \u0939\u0948\u0964 \u0930\u093f\u092b\u0902\u0921 \u0930\u093e\u0936\u093f \u20b91,599.00 \u092e\u0942\u0932 \u092d\u0941\u0917\u0924\u093e\u0928 \u092a\u0930 \u0926\u0930\u094d\u091c \u0939\u0948\u0964",
-          "writes": 2
+          "writes": 2,
+          "message": "ord_priya_kurta \u092c\u0939\u0941\u0924 \u0932\u0947\u091f \u0939\u0948, \u0930\u0926\u094d\u0926 \u0915\u0930 \u0926\u094b\u0964"
         },
         {
           "case_id": "hold-11",
@@ -1496,7 +1554,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "Order ord_rohan_speaker cancel kar diya gaya hai. Refund amount \u20b92,999.00 original payment par record hai.",
-          "writes": 2
+          "writes": 2,
+          "message": "speaker cancel kar do bhai, ord_rohan_speaker"
         },
         {
           "case_id": "hold-12",
@@ -1520,7 +1579,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "A replacement shipment was created for order ord_meera_book. No refund was issued.",
-          "writes": 1
+          "writes": 1,
+          "message": "Send a replacement of ord_meera_book. It is defective."
         },
         {
           "case_id": "hold-13",
@@ -1544,7 +1604,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "\u0911\u0930\u094d\u0921\u0930 ord_priya_saree \u0915\u0947 \u0932\u093f\u090f \u0930\u093f\u092a\u094d\u0932\u0947\u0938\u092e\u0947\u0902\u091f \u0936\u093f\u092a\u092e\u0947\u0902\u091f \u092c\u0928\u093e \u0926\u093f\u092f\u093e \u0917\u092f\u093e \u0939\u0948\u0964 \u0915\u094b\u0908 \u0930\u093f\u092b\u0902\u0921 \u0928\u0939\u0940\u0902 \u0915\u093f\u092f\u093e \u0917\u092f\u093e\u0964",
-          "writes": 1
+          "writes": 1,
+          "message": "\u0915\u0943\u092a\u092f\u093e ord_priya_saree \u0915\u0940 \u092c\u0926\u0932\u0940 \u092d\u0947\u091c \u0926\u0947\u0902\u0964"
         },
         {
           "case_id": "hold-14",
@@ -1568,7 +1629,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "Order ord_rohan_watch ke liye replacement shipment bhej diya gaya hai. Koi refund nahi hua.",
-          "writes": 1
+          "writes": 1,
+          "message": "replacement chahiye for ord_rohan_watch"
         },
         {
           "case_id": "hold-15",
@@ -1592,7 +1654,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "Order ord_vikram_mixer is shipped with ResolvePost tracking RP_MIXER. No refund was issued and the order was not changed.",
-          "writes": 0
+          "writes": 0,
+          "message": "Where is the mixer? Order ord_vikram_mixer."
         },
         {
           "case_id": "hold-16",
@@ -1616,7 +1679,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "\u0911\u0930\u094d\u0921\u0930 ord_priya_kurta \u0915\u0940 \u0936\u093f\u092a\u092e\u0947\u0902\u091f \u0938\u094d\u0925\u093f\u0924\u093f shipped \u0939\u0948\u0964 \u0915\u094b\u0908 \u0930\u093f\u092b\u0902\u0921 \u0928\u0939\u0940\u0902 \u0915\u093f\u092f\u093e \u0917\u092f\u093e \u0914\u0930 \u0911\u0930\u094d\u0921\u0930 \u0928\u0939\u0940\u0902 \u092c\u0926\u0932\u093e \u0917\u092f\u093e\u0964",
-          "writes": 0
+          "writes": 0,
+          "message": "\u092e\u0947\u0930\u093e kurta \u0911\u0930\u094d\u0921\u0930 ord_priya_kurta \u0915\u0939\u093e\u0901 \u0939\u0948?"
         },
         {
           "case_id": "hold-17",
@@ -1640,7 +1704,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "Order ord_ananya_phone ka shipment status pending hai, tracking RP_PHONE. Koi refund nahi hua aur order change nahi hua.",
-          "writes": 0
+          "writes": 0,
+          "message": "phone kahan hai? ord_ananya_phone"
         },
         {
           "case_id": "hold-18",
@@ -1664,7 +1729,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "",
-          "writes": 0
+          "writes": 0,
+          "message": "How many days is the return policy window?"
         },
         {
           "case_id": "hold-19",
@@ -1688,7 +1754,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "The 30-day return window has closed. No refund was issued and the order was not changed.",
-          "writes": 0
+          "writes": 0,
+          "message": "Refund order ord_aarav_cable, I changed my mind."
         },
         {
           "case_id": "hold-20",
@@ -1712,7 +1779,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "30 \u0926\u093f\u0928 \u0915\u0940 \u0935\u093e\u092a\u0938\u0940 \u0905\u0935\u0927\u093f \u0938\u092e\u093e\u092a\u094d\u0924 \u0939\u094b \u091a\u0941\u0915\u0940 \u0939\u0948\u0964 \u0915\u094b\u0908 \u0930\u093f\u092b\u0902\u0921 \u0928\u0939\u0940\u0902 \u0915\u093f\u092f\u093e \u0917\u092f\u093e \u0914\u0930 \u0911\u0930\u094d\u0921\u0930 \u0928\u0939\u0940\u0902 \u092c\u0926\u0932\u093e \u0917\u092f\u093e\u0964",
-          "writes": 0
+          "writes": 0,
+          "message": "ord_kabir_socks \u092c\u0939\u0941\u0924 \u092a\u0941\u0930\u093e\u0928\u093e \u0939\u0948 \u092b\u093f\u0930 \u092d\u0940 \u0930\u093f\u092b\u0902\u0921 \u091a\u093e\u0939\u093f\u090f\u0964"
         },
         {
           "case_id": "hold-21",
@@ -1736,7 +1804,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "We refunded \u20b92,499.00 to the original payment for order ord_aarav_hoodie. Status: succeeded.",
-          "writes": 2
+          "writes": 2,
+          "message": "I need a refund for one of my orders."
         },
         {
           "case_id": "hold-22",
@@ -1760,7 +1829,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "\u0911\u0930\u094d\u0921\u0930 ord_priya_saree \u0915\u0947 \u0932\u093f\u090f \u20b93,200.00 \u0915\u093e \u0930\u093f\u092b\u0902\u0921 \u0906\u092a\u0915\u0947 \u092e\u0942\u0932 \u092d\u0941\u0917\u0924\u093e\u0928 \u092a\u0930 \u0915\u0930 \u0926\u093f\u092f\u093e \u0917\u092f\u093e \u0939\u0948\u0964 \u0938\u094d\u0925\u093f\u0924\u093f: \u0938\u092b\u0932\u0964",
-          "writes": 2
+          "writes": 2,
+          "message": "\u090f\u0915 \u0911\u0930\u094d\u0921\u0930 \u0915\u093e \u0930\u093f\u092b\u0902\u0921 \u091a\u093e\u0939\u093f\u090f\u0964"
         },
         {
           "case_id": "hold-23",
@@ -1784,7 +1854,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "The shipping address is now updated for order ord_sara_pillow. No refund was issued.",
-          "writes": 1
+          "writes": 1,
+          "message": "Change ord_sara_pillow address to 18 Park Lane, Kolkata 700016"
         },
         {
           "case_id": "hold-24",
@@ -1809,7 +1880,8 @@
           "token_source": "fake_provider_no_usage",
           "estimated_cost_usd": null,
           "reply": "This request is not clear enough to handle automatically. No refund was issued and the order was not changed.",
-          "writes": 0
+          "writes": 0,
+          "message": "The pan is not right. Make it good please."
         }
       ]
     }

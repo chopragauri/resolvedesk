@@ -130,6 +130,7 @@ async def run_case(case: Case, baseline: str) -> dict[str, Any]:
     }
     return {
         "case_id": case.id,
+        "message": case.message,
         "split": case.split,
         "language": case.language,
         "baseline": baseline,
