@@ -43,6 +43,14 @@ class ReplyIn(BaseModel):
     body: str = Field(min_length=1, max_length=4000)
 
 
+class MessageOut(BaseModel):
+    ticket_id: str
+    run_id: str
+    status: str
+    reply: str | None = None
+    interrupt: dict[str, Any] | None = None
+
+
 def install(app: FastAPI) -> None:
     app.include_router(router)
     if get_settings().dev_login_allowed():
@@ -188,8 +196,8 @@ async def _too_many(customer_id: str) -> bool:
     return int(count or 0) >= settings.rate_limit_messages
 
 
-@router.post("/messages")
-async def post_message(body: MessageIn, request: Request) -> dict[str, Any]:
+@router.post("/messages", response_model=MessageOut)
+async def post_message(body: MessageIn, request: Request) -> MessageOut:
     actor = await _actor(request)
     if actor.role != "customer":
         raise HTTPException(status_code=403, detail="customers send messages")
@@ -206,13 +214,13 @@ async def post_message(body: MessageIn, request: Request) -> dict[str, Any]:
         checkpointer=request.app.state.checkpointer,
         ticket_id=body.ticket_id,
     )
-    return {
-        "ticket_id": outcome["ticket_id"],
-        "run_id": outcome["run_id"],
-        "status": outcome["status"],
-        "reply": outcome.get("reply"),
-        "interrupt": outcome.get("interrupt"),
-    }
+    return MessageOut(
+        ticket_id=outcome["ticket_id"],
+        run_id=outcome["run_id"],
+        status=outcome["status"],
+        reply=outcome.get("reply"),
+        interrupt=outcome.get("interrupt"),
+    )
 
 
 @router.get("/runs/{run_id}")
@@ -279,8 +287,8 @@ async def post_approval(run_id: str, body: ApprovalIn, request: Request) -> dict
     return {"run_id": run_id, "status": outcome["status"], "reply": outcome.get("reply")}
 
 
-@router.post("/runs/{run_id}/reply")
-async def post_customer_reply(run_id: str, body: ReplyIn, request: Request) -> dict[str, Any]:
+@router.post("/runs/{run_id}/reply", response_model=MessageOut)
+async def post_customer_reply(run_id: str, body: ReplyIn, request: Request) -> MessageOut:
     actor = await _actor(request)
     if actor.role != "customer":
         raise HTTPException(status_code=403, detail="customers reply")
@@ -306,13 +314,13 @@ async def post_customer_reply(run_id: str, body: ReplyIn, request: Request) -> d
         checkpointer=request.app.state.checkpointer,
         ticket_id=run.ticket_id,
     )
-    return {
-        "ticket_id": run.ticket_id,
-        "run_id": run_id,
-        "status": outcome["status"],
-        "reply": outcome.get("reply"),
-        "interrupt": outcome.get("interrupt"),
-    }
+    return MessageOut(
+        ticket_id=run.ticket_id,
+        run_id=run_id,
+        status=outcome["status"],
+        reply=outcome.get("reply"),
+        interrupt=outcome.get("interrupt"),
+    )
 
 
 async def _actor(request: Request) -> Actor:

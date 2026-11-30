@@ -44,6 +44,12 @@ async def test_migration_creates_model_tables() -> None:
     assert "alembic_version" in table_names
 
 
+def test_openapi_names_the_message_response() -> None:
+    schema = create_app().openapi()
+    fields = schema["components"]["schemas"]["MessageOut"]["properties"]
+    assert {"ticket_id", "run_id", "status", "reply"} <= set(fields)
+
+
 def test_dev_login_is_disabled_in_production(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("ENVIRONMENT", "production")
     monkeypatch.setenv("DEV_AUTH_ENABLED", "true")
