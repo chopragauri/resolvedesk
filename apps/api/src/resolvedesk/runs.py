@@ -82,6 +82,43 @@ def _snapshot_value(snapshot: Any) -> dict[str, Any]:
     }
 
 
+def public_evidence(item: dict[str, Any]) -> dict[str, Any]:
+    """Staff timeline facts. Street addresses stay out of the event log."""
+
+    raw = item.get("data")
+    data: dict[str, Any] = raw if isinstance(raw, dict) else {}
+    kind = str(item.get("kind") or "")
+    public: dict[str, Any] = {"id": item.get("id"), "kind": kind}
+    if kind in {"order", "summary"}:
+        public.update(
+            {
+                "order_id": data.get("id"),
+                "status": data.get("status"),
+                "product": data.get("product"),
+                "total_cents": data.get("total_cents"),
+            }
+        )
+    elif kind == "shipment":
+        public.update(
+            {
+                "status": data.get("status"),
+                "carrier": data.get("carrier"),
+                "tracking_number": data.get("tracking_number"),
+            }
+        )
+    elif kind == "payment":
+        public.update(
+            {
+                "paid_cents": data.get("paid_cents"),
+                "refunded_cents": data.get("refunded_cents"),
+                "remaining_cents": data.get("remaining_cents"),
+            }
+        )
+    elif kind == "policy":
+        public.update({"title": data.get("title"), "snippet": data.get("snippet")})
+    return public
+
+
 def _node_summary(partial: Any) -> dict[str, Any]:
     if not isinstance(partial, dict):
         return {}
@@ -104,6 +141,9 @@ def _node_summary(partial: Any) -> dict[str, Any]:
         summary["amount_cents"] = execution.get("amount_cents")
     if partial.get("status"):
         summary["status"] = partial["status"]
+    evidence = partial.get("evidence")
+    if isinstance(evidence, list):
+        summary["evidence"] = [public_evidence(item) for item in evidence if isinstance(item, dict)]
     return summary
 
 

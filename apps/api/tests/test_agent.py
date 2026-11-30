@@ -14,7 +14,7 @@ from resolvedesk.mcp_bridge import bind_server, load_read_tools
 from resolvedesk.mcp_server import READ_TOOL_NAMES
 from resolvedesk.nlu import detect_language, propose
 from resolvedesk.replies import build_facts, render_reply, verify_claims
-from resolvedesk.runs import resume_run, start_run
+from resolvedesk.runs import public_evidence, resume_run, start_run
 from resolvedesk.store import reset_transactional_state
 
 
@@ -22,6 +22,25 @@ from resolvedesk.store import reset_transactional_state
 async def ready() -> MemorySaver:
     await reset_transactional_state()
     return MemorySaver()
+
+
+def test_timeline_evidence_drops_the_street_address() -> None:
+    shown = public_evidence(
+        {
+            "id": "order:ord_aarav_hoodie",
+            "kind": "order",
+            "data": {
+                "id": "ord_aarav_hoodie",
+                "status": "delivered",
+                "product": "hoodie",
+                "total_cents": 249900,
+                "shipping_address": {"line1": "12 MG Road, Bengaluru 560001"},
+            },
+        }
+    )
+    assert shown["product"] == "hoodie"
+    assert "shipping_address" not in shown
+    assert "MG Road" not in str(shown)
 
 
 def test_return_policy_question_is_not_a_refund() -> None:
