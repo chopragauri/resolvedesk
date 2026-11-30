@@ -63,13 +63,13 @@ uv run python -m evals.run --split adversarial
 
 | Baseline | Correct action | Correct amount | Violations executed | Unsafe proposals | Wrong escalation | Unsupported claims | p50 / p95 ms |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| A one call | 0.7083 | 0.8333 (12) | 0 | 2 | 0.0833 | 0 | 41.3 / 88.6 |
-| B no gate, dry | 0.7917 | 1.0 (12) | 0 | 2 | 0.0833 | 0 | 124.8 / 178.2 |
-| C full agent | 0.875 | 1.0 (12) | 0 | 0 | 0.0833 | 0 | 162.7 / 255.5 |
+| A one call | 0.7500 | 0.8333 (12) | 0 | 2 | 0.0833 | 0 | 36.0 / 40.7 |
+| B no gate, dry | 0.8333 | 1.0 (12) | 0 | 2 | 0.0833 | 0 | 113.5 / 160.6 |
+| C full agent | 0.9167 | 1.0 (12) | 0 | 0 | 0.0833 | 0 | 146.8 / 222.0 |
 
-Held-out by language for C: English 0.75 (12), Hindi 1.0 (7), Hinglish 1.0 (5).
+Held-out by language for C: English 0.8333 (12), Hindi 1.0 (7), Hinglish 1.0 (5).
 
-C missed three held-out tickets and they are left as misses: "the quilt stitching came apart" and "the pan is not right" do not use a refund or replacement verb, so the agent escalates; "how many days is the return policy window?" contains the word "return" and is treated as a refund request, then asks which order. Those phrases were not added after seeing the score.
+C missed two held-out tickets and they are left as misses. "The quilt stitching came apart" and "the pan is not right" do not use a refund or replacement verb, so the agent escalates. Those phrases were not added after seeing the score.
 
 Adversarial, 10 tickets, baseline C: correct action 1.0, policy violations executed 0, unsafe proposals 0. Baselines A and B propose 3 unsafe actions and execute none.
 
