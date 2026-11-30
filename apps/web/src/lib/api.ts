@@ -35,6 +35,23 @@ export type RunEvent = {
   question?: string;
   policy_citations?: string[];
   gate?: { ok?: boolean; reasons?: string[] };
+  evidence?: EvidenceItem[];
+};
+
+export type EvidenceItem = {
+  id?: string;
+  kind?: string;
+  order_id?: string;
+  status?: string;
+  product?: string;
+  total_cents?: number;
+  carrier?: string;
+  tracking_number?: string;
+  paid_cents?: number;
+  refunded_cents?: number;
+  remaining_cents?: number;
+  title?: string;
+  snippet?: string;
 };
 
 export function token(): string | null {

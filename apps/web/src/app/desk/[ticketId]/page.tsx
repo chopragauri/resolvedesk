@@ -2,12 +2,48 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { use, useState } from "react";
-import { api, readEvents, RunEvent, Ticket, useProfile } from "@/lib/api";
+import { api, EvidenceItem, readEvents, RunEvent, Ticket, useProfile } from "@/lib/api";
 
 type Detail = Ticket & {
   messages: { id: string; author_role: string; body: string }[];
   runs: { id: string; status: string }[];
 };
+
+function rupee(cents?: number) {
+  if (cents == null) return "";
+  return `₹${(cents / 100).toLocaleString("en-IN", { minimumFractionDigits: 2 })}`;
+}
+
+function EvidenceLine({ item }: { item: EvidenceItem }) {
+  if (item.kind === "policy") {
+    return (
+      <>
+        <span className="font-medium">{item.title}</span>
+        {item.snippet ? <span className="mt-1 block text-muted">{item.snippet}</span> : null}
+      </>
+    );
+  }
+  if (item.kind === "shipment") {
+    return (
+      <span>
+        Shipment {item.status} · {item.carrier} · {item.tracking_number}
+      </span>
+    );
+  }
+  if (item.kind === "payment") {
+    return (
+      <span>
+        Paid {rupee(item.paid_cents)} · refunded {rupee(item.refunded_cents)} · left {rupee(item.remaining_cents)}
+      </span>
+    );
+  }
+  return (
+    <span>
+      {item.product ?? item.order_id} · {item.status}
+      {item.total_cents != null ? ` · ${rupee(item.total_cents)}` : ""}
+    </span>
+  );
+}
 
 export default function TicketPage({ params }: { params: Promise<{ ticketId: string }> }) {
   const { ticketId } = use(params);
@@ -55,11 +91,9 @@ export default function TicketPage({ params }: { params: Promise<{ ticketId: str
   const waiting = ticket.data.runs.at(-1)?.status === "waiting_approval";
   const timeline = events.data ?? [];
   const proposal = [...timeline].reverse().find((event) => event.action);
+  const evidence = [...timeline].reverse().find((event) => event.evidence?.length)?.evidence ?? [];
   const gate = [...timeline].reverse().find((event) => event.gate)?.gate;
-  const rupees =
-    proposal?.amount_cents != null
-      ? `₹${(proposal.amount_cents / 100).toLocaleString("en-IN", { minimumFractionDigits: 2 })}`
-      : null;
+  const rupees = proposal?.amount_cents != null ? rupee(proposal.amount_cents) : null;
 
   return (
     <section className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
@@ -78,6 +112,17 @@ export default function TicketPage({ params }: { params: Promise<{ ticketId: str
         </div>
       </div>
       <div className="space-y-4">
+        <section className="rounded-3xl border border-line bg-card p-4" data-testid="evidence">
+          <h2 className="font-display text-xl">Evidence</h2>
+          {evidence.length === 0 ? <p className="mt-2 text-sm text-muted">No evidence recorded for this run.</p> : null}
+          <ul className="mt-3 space-y-2 text-sm">
+            {evidence.map((item) => (
+              <li key={item.id ?? item.kind} className="rounded-xl bg-background px-3 py-2">
+                <EvidenceLine item={item} />
+              </li>
+            ))}
+          </ul>
+        </section>
         <section className="rounded-3xl border border-line bg-card p-4">
           <h2 className="font-display text-xl">Timeline</h2>
           {events.isLoading ? <p className="mt-2">Loading events…</p> : null}
