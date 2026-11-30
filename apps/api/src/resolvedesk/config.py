@@ -12,8 +12,8 @@ class Settings(BaseSettings):
 
     environment: str = "local"
     database_url: str = "postgresql+asyncpg://resolvedesk_app:resolvedesk_app@localhost:5432/resolvedesk"
-    migrate_database_url: str = "postgresql+asyncpg://gaurichopra@localhost:5432/resolvedesk"
-    checkpoint_database_url: str = "postgresql://gaurichopra@localhost:5432/resolvedesk"
+    migrate_database_url: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/resolvedesk"
+    checkpoint_database_url: str = "postgresql://postgres:postgres@localhost:5432/resolvedesk"
     checkpoint_prepare_threshold: str = "0"
 
     seed_on_start: bool = True
